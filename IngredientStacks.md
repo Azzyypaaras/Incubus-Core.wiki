@@ -5,11 +5,8 @@ Features:
 * Count matching
 * NBT matching
 
-# Examples
-A hypothetical recipe of the mod `mymod:example_recipe` that uses IngredientStacks as input
-
-## Example 1: Requiring a # of input items
-This example snows requiring 2 snowballs as ingredient.
+# Examples: Requiring a # of input items
+A hypothetical recipe of the mod `mymod:example_recipe` that uses IngredientStacks as input. This first example shows requiring 2 snowballs as ingredient.
 
 ```json
 {
@@ -30,31 +27,6 @@ Similar to vanilla ingredients, you can also use the `tag` keyword to require it
   "input": {
     "tag": "minecraft:pickaxe",
     "count": 2
-  },
-  "output": "minecraft:ice"
-}
-```
-
-## Example 2: Matching NBT
-This example snows requiring a Snowball enchanted with Sharpness 2-5 as ingredient.
-
-```json
-{
-  "type": "mymod:example_recipe",
-  "input": {
-    "item": "minecraft:snowball",
-    "matchbook": {
-      "mode": "AND",
-      "matches": [
-        {
-          "type": "enchantment",
-          "key": "Enchantments",
-          "minLevel": 2,
-          "maxLevel": 5,
-          "enchantmentId": "minecraft:sharpness"
-        }
-      ]
-    }
   },
   "output": "minecraft:ice"
 }
@@ -91,4 +63,9 @@ public MyRecipe read(Identifier identifier, PacketByteBuf packetByteBuf) {
 	IngredientStack centerIngredient = IngredientStack.fromByteBuf(packetByteBuf);
 	[...]
 }
+```
+
+Testing if an ItemStack matches an IngredientStack, for example in `MyRecipe.matches()`:
+```java
+boolean match = ingredientStacks.get(myIngredientStack).test(inv.getStack(0));
 ```
